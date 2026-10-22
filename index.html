@@ -12,7 +12,6 @@
   <link rel="manifest" href="manifest.webmanifest?v=3">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="preload" href="assets/img/foto.jpg" as="image">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,16 +29,17 @@
       <div class="campo-in">
         <label for="in-matricula">Matrícula</label>
         <span data-ico="user"></span>
-        <input id="in-matricula" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <input id="in-matricula" inputmode="numeric" enterkeyhint="next" autocomplete="off" spellcheck="false">
       </div>
       <div class="campo-in">
         <label for="in-senha">Senha</label>
         <span data-ico="cadeado"></span>
-        <input id="in-senha" type="password" value="********" autocomplete="off">
+        <input id="in-senha" type="password" enterkeyhint="go" autocomplete="off">
         <button type="button" class="olho rip" id="btn-olho" aria-label="Mostrar senha" data-ico="olho"></button>
       </div>
+      <p class="login-erro" id="login-erro" role="alert" hidden></p>
       <div class="login-opcoes">
-        <label class="switch"><input type="checkbox" checked><span></span>Lembrar meus dados</label>
+        <label class="switch"><input type="checkbox" id="in-lembrar" checked><span></span>Lembrar meus dados</label>
         <button type="button" class="link" id="btn-esqueci">Esqueci a senha</button>
       </div>
       <button type="submit" class="btn-pri rip" id="btn-entrar">Entrar</button>

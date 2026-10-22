@@ -24,3 +24,8 @@ assets/                 logo, foto e ícones
 ```
 
 Para trocar nome, matrícula, notas ou horários, edite apenas `js/dados.js`.
+
+## Alunos de demonstração
+
+A senha de cada aluno é a própria matrícula: `350040`, `350127` e `350388`.
+Cada carteirinha tem um QR Code próprio (`#validar/<matrícula>`); uma matrícula inexistente mostra "Documento não encontrado".

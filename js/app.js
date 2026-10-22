@@ -5,7 +5,7 @@
   'use strict';
 
   const D = window.DADOS;
-  const A = D.aluno;
+  let A = null; // aluno logado: dados da turma + dados pessoais
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -26,7 +26,9 @@
     user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',
     cadeado: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/>',
+    alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2h.01"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    fechar: '<path d="M7 7l10 10M17 7 7 17"/>',
     escudo: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.4-4.6"/>',
     sair: '<path d="M14.5 4.5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/>',
     megafone: '<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
@@ -60,6 +62,23 @@
     try { navigator.vibrate(8); } catch (e) { /* sem vibração */ }
   };
   const corDe = nome => (D.grade.find(g => g.disciplina === nome) || {}).cor || '#003A79';
+
+  /* ---------- alunos ---------- */
+  const acharAluno = m => D.alunos.find(a => a.matricula === String(m || '').trim());
+  const montarAluno = a => ({ ...D.comum, ...a });
+  function definirAluno(aluno) {
+    A = montarAluno(aluno);
+    const av = A.avatar || {};
+    document.documentElement.style.setProperty('--av-zoom', av.zoom || 1.5);
+    document.documentElement.style.setProperty('--av-y', (av.y || 42) + '%');
+  }
+
+  // "Lembrar meus dados": guarda só a matrícula, neste aparelho
+  const CHAVE_LEMBRAR = 'fgv-aluno:matricula';
+  const lerLembrada = () => { try { return localStorage.getItem(CHAVE_LEMBRAR); } catch (e) { return null; } };
+  const gravarLembrada = m => {
+    try { if (m) localStorage.setItem(CHAVE_LEMBRAR, m); else localStorage.removeItem(CHAVE_LEMBRAR); } catch (e) { /* sem armazenamento */ }
+  };
 
   /* ---------- números do boletim ---------- */
   const finalDe = d => { const ns = [d.av1, d.av2, d.trabalho]; return ns.every(n => n != null) ? Math.round(media(ns) * 10) / 10 : null; };
@@ -364,7 +383,7 @@
     const box = $('#qr-box');
     if (!box) return;
     if (!window.qrcode) { box.innerHTML = '<div class="qr-off">QR Code indisponível</div>'; return; }
-    const url = location.href.split('#')[0] + '#validar';
+    const url = location.href.split('#')[0] + '#validar/' + A.matricula;
     const q = window.qrcode(0, 'M');
     q.addData(url);
     q.make();
@@ -513,27 +532,35 @@
   /* =========================================================
      VALIDAÇÃO (página aberta pelo QR Code)
      ========================================================= */
-  function renderValidacao() {
+  // matricula vem do link do QR (#validar/350040); só dígitos são aceitos
+  function renderValidacao(matricula) {
     const d = new Date();
-    $('#tela-validar').innerHTML = `
-      <header class="val-topo"><img src="assets/img/logo-cor.png" alt="FGV"><span>Validação de documentos</span></header>
-      <div class="val-corpo">
+    const aluno = /^\d{1,12}$/.test(matricula || '') ? acharAluno(matricula) : null;
+    const V = aluno && montarAluno(aluno);
+    const corpo = V ? `
         <div class="val-ok">${ico('check')}</div>
         <h1>Documento válido</h1>
         <p class="val-sub">Carteira de identificação estudantil emitida pela Fundação Getulio Vargas</p>
         <div class="card val-card">
           <div class="val-aluno">
-            <span class="val-foto"><img src="${A.foto}" alt=""></span>
-            <div><strong>${A.nome}</strong><small>Matrícula ${A.matricula}</small></div>
+            <span class="val-foto"><img src="${V.foto}" alt=""></span>
+            <div><strong>${V.nome}</strong><small>Matrícula ${V.matricula}</small></div>
           </div>
           <dl class="val-dados">
-            <div><dt>Curso</dt><dd>${A.curso}</dd></div>
-            <div><dt>Escola</dt><dd>${A.escola}</dd></div>
-            <div><dt>Situação</dt><dd><span class="chip chip-verde">${A.situacao}</span></dd></div>
-            <div><dt>Validade</dt><dd>${A.validade}</dd></div>
-            <div><dt>Código</dt><dd class="mono">${A.codigo}</dd></div>
+            <div><dt>Curso</dt><dd>${V.curso}</dd></div>
+            <div><dt>Escola</dt><dd>${V.escola}</dd></div>
+            <div><dt>Situação</dt><dd><span class="chip chip-verde">${V.situacao}</span></dd></div>
+            <div><dt>Validade</dt><dd>${V.validade}</dd></div>
+            <div><dt>Código</dt><dd class="mono">${V.codigo}</dd></div>
           </dl>
-        </div>
+        </div>` : `
+        <div class="val-ok val-erro">${ico('fechar')}</div>
+        <h1 class="erro">Documento não encontrado</h1>
+        <p class="val-sub">Não há carteira de identificação estudantil ativa para ${/^\d{1,12}$/.test(matricula || '') ? `a matrícula ${matricula}` : 'este código'}. Confira o QR Code e tente novamente.</p>`;
+    $('#tela-validar').innerHTML = `
+      <header class="val-topo"><img src="assets/img/logo-cor.png" alt="FGV"><span>Validação de documentos</span></header>
+      <div class="val-corpo">
+        ${corpo}
         <p class="val-hora">Consulta realizada em ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} às ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}</p>
       </div>
       <footer class="val-rodape">Fundação Getulio Vargas · Sistema de Validação de Documentos</footer>`;
@@ -694,13 +721,58 @@
   }
 
   /* ---------- entrar / sair ---------- */
+  function erroLogin(msg, campos) {
+    const caixa = $('#login-erro');
+    caixa.innerHTML = ico('alerta') + `<span>${msg}</span>`;
+    caixa.hidden = false;
+    $$('.campo-in').forEach(c => {
+      const comErro = campos.includes(c.querySelector('input').id);
+      c.classList.toggle('erro', comErro);
+      c.classList.remove('tremer');
+      if (comErro) { void c.offsetWidth; c.classList.add('tremer'); } // reinicia a animação
+    });
+    try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (e) { /* sem vibração */ }
+  }
+  function limparErroLogin() {
+    $('#login-erro').hidden = true;
+    $$('.campo-in').forEach(c => c.classList.remove('erro'));
+  }
+
+  function prepararLogin() {
+    const lembrada = lerLembrada();
+    $('#in-matricula').value = lembrada && acharAluno(lembrada) ? lembrada : '';
+    const senha = $('#in-senha');
+    senha.value = '';
+    senha.type = 'password';
+    $('#btn-olho').innerHTML = ico('olho');
+    $('#in-lembrar').checked = true;
+    limparErroLogin();
+  }
+
   async function entrar() {
     const btn = $('#btn-entrar');
     if (btn.dataset.ocupado) return;
+    const matricula = $('#in-matricula').value.trim();
+    const senha = $('#in-senha').value;
+    if (!matricula || !senha) {
+      erroLogin(matricula ? 'Informe sua senha.' : 'Informe sua matrícula.', [matricula ? 'in-senha' : 'in-matricula']);
+      return;
+    }
+    limparErroLogin();
     btn.dataset.ocupado = '1';
     btn.innerHTML = '<span class="spinner"></span>';
     vibrar();
     await espera(700);
+    const aluno = acharAluno(matricula);
+    if (!aluno || senha !== aluno.matricula) {
+      btn.textContent = 'Entrar';
+      delete btn.dataset.ocupado;
+      $('#in-senha').value = '';
+      erroLogin('Matrícula ou senha incorretos.', ['in-matricula', 'in-senha']);
+      return;
+    }
+    gravarLembrada($('#in-lembrar').checked ? aluno.matricula : null);
+    definirAluno(aluno);
     mostrarTela('carregando');
     await espera(1300);
     logado = true;
@@ -715,11 +787,16 @@
     fecharSheet(true);
     soltarEntrada();
     logado = false;
+    A = null;
     viewAtual = null;
+    abaNotas = 'curso';
+    diaSel = null;
+    notifLidas = false;
     visitadas.clear();
     $$('.view').forEach(el => { el.classList.remove('ativa'); el.innerHTML = ''; });
     manterTelaAcesa(false);
     document.body.classList.remove('logado');
+    prepararLogin();
     mostrarTela('login');
     setTema('#003A79');
   }
@@ -775,6 +852,10 @@
   document.addEventListener('contextmenu', e => e.preventDefault());
 
   $('#form-login').addEventListener('submit', e => { e.preventDefault(); entrar(); });
+  $('#form-login').addEventListener('input', limparErroLogin);
+  $('#in-matricula').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#in-senha').focus(); }
+  });
   $('#btn-olho').addEventListener('click', () => {
     const s = $('#in-senha');
     const mostrarSenha = s.type === 'password';
@@ -794,15 +875,21 @@
   /* ---------- início ---------- */
   $$('[data-ico]').forEach(el => { el.innerHTML = ico(el.dataset.ico); });
   $('.login-fundo').innerHTML = guilloche('#ffffff', 0.07, 0.5, 0.3);
-  $('#in-matricula').value = A.matricula;
+  prepararLogin();
 
-  if (location.hash === '#validar') {
-    renderValidacao();
+  // "#validar/350040" abre a validação; "#validar" sozinho (QR antigo) valida o primeiro aluno
+  function abrirValidacaoDoLink() {
+    const rota = location.hash.match(/^#validar(?:\/(.*))?$/);
+    if (!rota) return false;
+    let matricula = D.alunos[0].matricula;
+    if (rota[1] !== undefined) { try { matricula = decodeURIComponent(rota[1]); } catch (e) { matricula = ''; } }
+    renderValidacao(matricula);
     mostrarTela('validar');
     setTema('#FFFFFF');
-  } else {
-    mostrarTela('login');
+    return true;
   }
+  if (!abrirValidacaoDoLink()) mostrarTela('login');
+  window.addEventListener('hashchange', abrirValidacaoDoLink);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

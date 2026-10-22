@@ -3,11 +3,16 @@
    Todo o conteúdo exibido no app vem deste arquivo.
    ========================================================= */
 window.DADOS = {
-  aluno: {
-    nome: 'Tiago Jorge Salviatto',
-    primeiroNome: 'Tiago',
-    matricula: '350040',
-    foto: 'assets/img/foto.jpg',
+  // Alunos cadastrados. A senha de cada um é a própria matrícula.
+  // avatar (opcional): zoom e altura do rosto na foto redonda da tela inicial.
+  alunos: [
+    { nome: 'Tiago Jorge Salviatto', primeiroNome: 'Tiago', matricula: '350040', foto: 'assets/img/alunos/350040.jpg', codigo: 'FGV-7K3Q-92XD', avatar: { zoom: 1.5, y: 42 } },
+    { nome: 'Tomas Barbosa Rubio', primeiroNome: 'Tomas', matricula: '350127', foto: 'assets/img/alunos/350127.jpg', codigo: 'FGV-4M8T-31QB', avatar: { zoom: 1.12, y: 42 } },
+    { nome: 'Maria Cristina Leite Ribeiro Bodini', primeiroNome: 'Maria Cristina', matricula: '350388', foto: 'assets/img/alunos/350388.jpg', codigo: 'FGV-9C2W-57HN', avatar: { zoom: 1.4, y: 46 } }
+  ],
+
+  // Dados da turma, iguais para todos os alunos
+  comum: {
     curso: 'Pós-Graduação em Administração Pública',
     cursoCurto: 'Administração Pública',
     nivel: 'Especialização',
@@ -19,8 +24,7 @@ window.DADOS = {
     turma: 'Turma 2026.1 · Noturno',
     emissao: '03/2026',
     validade: '01/2028',
-    situacao: 'Matrícula ativa',
-    codigo: 'FGV-7K3Q-92XD'
+    situacao: 'Matrícula ativa'
   },
 
   curso: {
