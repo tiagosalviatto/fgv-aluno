@@ -8,7 +8,8 @@ window.DADOS = {
   alunos: [
     { nome: 'Tiago Jorge Salviatto', primeiroNome: 'Tiago', matricula: '350040', foto: 'assets/img/alunos/350040.jpg', codigo: 'FGV-7K3Q-92XD', avatar: { zoom: 1.5, y: 42 } },
     { nome: 'Tomas Barbosa Rubio', primeiroNome: 'Tomas', matricula: '350127', foto: 'assets/img/alunos/350127.jpg', codigo: 'FGV-4M8T-31QB', avatar: { zoom: 1.12, y: 42 } },
-    { nome: 'Maria Cristina Leite Ribeiro Bodini', primeiroNome: 'Maria Cristina', matricula: '350388', foto: 'assets/img/alunos/350388.jpg', codigo: 'FGV-9C2W-57HN', avatar: { zoom: 1.4, y: 46 } }
+    { nome: 'Maria Cristina Leite Ribeiro Bodini', primeiroNome: 'Maria Cristina', matricula: '350388', foto: 'assets/img/alunos/350388.jpg', codigo: 'FGV-9C2W-57HN', avatar: { zoom: 1.4, y: 46 } },
+    { nome: 'Stella Rodrigues Nunes', primeiroNome: 'Stella', matricula: '350451', foto: 'assets/img/alunos/350451.jpg', codigo: 'FGV-2R6D-84KJ', avatar: { zoom: 1.8, y: 38 } }
   ],
 
   // Dados da turma, iguais para todos os alunos
