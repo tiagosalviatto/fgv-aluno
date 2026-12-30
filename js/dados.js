@@ -13,7 +13,8 @@ window.DADOS = {
     { nome: 'Bruno Antar', primeiroNome: 'Bruno', matricula: '350502', foto: 'assets/img/alunos/350502.jpg', codigo: 'FGV-5A7N-28TR', avatar: { zoom: 1.3, y: 40 } },
     { nome: 'Victor Godoy Marcondes de Moura', primeiroNome: 'Victor', matricula: '350518', foto: 'assets/img/alunos/350518.jpg', codigo: 'FGV-8V2G-63MQ', avatar: { zoom: 1.2, y: 42 } },
     { nome: 'Yumi Sakamoto', primeiroNome: 'Yumi', matricula: '350525', foto: 'assets/img/alunos/350525.jpg', codigo: 'FGV-3Y6S-91PW', avatar: { zoom: 1.6, y: 42 } },
-    { nome: 'Betina Duarte', primeiroNome: 'Betina', matricula: '350537', foto: 'assets/img/alunos/350537.jpg', codigo: 'FGV-7B4D-15KX', avatar: { zoom: 1.3, y: 40 } }
+    { nome: 'Betina Duarte', primeiroNome: 'Betina', matricula: '350537', foto: 'assets/img/alunos/350537.jpg', codigo: 'FGV-7B4D-15KX', avatar: { zoom: 1.3, y: 40 } },
+    { nome: 'Matheus Espanha', primeiroNome: 'Matheus', matricula: '350487', foto: 'assets/img/alunos/350487.webp', codigo: 'FGV-6H4M-27WZ', avatar: { zoom: 1.4, y: 40 } }
   ],
 
   // Dados da turma, iguais para todos os alunos

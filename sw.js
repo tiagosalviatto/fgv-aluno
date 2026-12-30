@@ -20,6 +20,7 @@ const ARQUIVOS = [
   'assets/img/alunos/350518.jpg',
   'assets/img/alunos/350525.jpg',
   'assets/img/alunos/350537.jpg',
+  'assets/img/alunos/350487.webp',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'assets/icons/maskable-512.png'
