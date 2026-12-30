@@ -9,7 +9,11 @@ window.DADOS = {
     { nome: 'Tiago Jorge Salviatto', primeiroNome: 'Tiago', matricula: '350040', foto: 'assets/img/alunos/350040.jpg', codigo: 'FGV-7K3Q-92XD', avatar: { zoom: 1.5, y: 42 } },
     { nome: 'Tomas Barbosa Rubio', primeiroNome: 'Tomas', matricula: '350127', foto: 'assets/img/alunos/350127.jpg', codigo: 'FGV-4M8T-31QB', avatar: { zoom: 1.12, y: 42 } },
     { nome: 'Maria Cristina Leite Ribeiro Bodini', primeiroNome: 'Maria Cristina', matricula: '350388', foto: 'assets/img/alunos/350388.jpg', codigo: 'FGV-9C2W-57HN', avatar: { zoom: 1.4, y: 46 } },
-    { nome: 'Stella Rodrigues Nunes', primeiroNome: 'Stella', matricula: '350451', foto: 'assets/img/alunos/350451.jpg', codigo: 'FGV-2R6D-84KJ', avatar: { zoom: 1.8, y: 38 } }
+    { nome: 'Stella Rodrigues Nunes', primeiroNome: 'Stella', matricula: '350451', foto: 'assets/img/alunos/350451.jpg', codigo: 'FGV-2R6D-84KJ', avatar: { zoom: 1.8, y: 38 } },
+    { nome: 'Bruno Antar', primeiroNome: 'Bruno', matricula: '350502', foto: 'assets/img/alunos/350502.jpg', codigo: 'FGV-5A7N-28TR', avatar: { zoom: 1.3, y: 40 } },
+    { nome: 'Victor Godoy Marcondes de Moura', primeiroNome: 'Victor', matricula: '350518', foto: 'assets/img/alunos/350518.jpg', codigo: 'FGV-8V2G-63MQ', avatar: { zoom: 1.2, y: 42 } },
+    { nome: 'Yumi Sakamoto', primeiroNome: 'Yumi', matricula: '350525', foto: 'assets/img/alunos/350525.jpg', codigo: 'FGV-3Y6S-91PW', avatar: { zoom: 1.6, y: 42 } },
+    { nome: 'Betina Duarte', primeiroNome: 'Betina', matricula: '350537', foto: 'assets/img/alunos/350537.jpg', codigo: 'FGV-7B4D-15KX', avatar: { zoom: 1.3, y: 40 } }
   ],
 
   // Dados da turma, iguais para todos os alunos

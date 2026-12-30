@@ -1,7 +1,7 @@
 /* FGV Aluno — service worker
    Rede primeiro (sempre a versão mais nova quando há internet),
    cache como reserva (o app abre mesmo em modo avião). */
-const CACHE = 'fgv-aluno-v5';
+const CACHE = 'fgv-aluno-v6';
 const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
 const ARQUIVOS = [
   './',
@@ -16,6 +16,10 @@ const ARQUIVOS = [
   'assets/img/alunos/350127.jpg',
   'assets/img/alunos/350388.jpg',
   'assets/img/alunos/350451.jpg',
+  'assets/img/alunos/350502.jpg',
+  'assets/img/alunos/350518.jpg',
+  'assets/img/alunos/350525.jpg',
+  'assets/img/alunos/350537.jpg',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'assets/icons/maskable-512.png'
